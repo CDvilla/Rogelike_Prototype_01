@@ -5,7 +5,7 @@ description: Use when deciding what project knowledge to persist in Engram, how 
 
 # Project Memory
 
-Engram holds durable project knowledge for `rogelike_prototype_01`. It is not a progress log, todo list, or substitute for code, Git, or docs. General rules live in `AGENTS.md`; this skill records only the project-specific operating details.
+Engram holds durable project knowledge for `rogelike_prototype_01`. It is not a progress log, todo list, or substitute for code, Git, or docs. `AGENTS.md` states the principle; **this Skill is the single operating procedure** for Engram. Other files must cite this Skill instead of restating the procedure.
 
 ## Roles
 
@@ -25,7 +25,9 @@ Only: decisions with rationale, non-obvious bug root causes, recurring Unity/URP
 
 Do not persist: routine progress, task restatements, raw logs, stack traces, generated code, secrets, personal data, speculation, facts already in code/Git, test observations, or unrelated investigations.
 
-Format: `title` (verb + object), `type`, `scope`, `topic_key`, and `content` with **What / Why / Where / Learned**. Keep it concise; use project-relative paths.
+## Save format
+
+Use `title` (verb + object), `type`, `scope`, `topic_key`, and `content` with **What / Why / Where / Learned**. Keep it concise; use project-relative paths.
 
 ## Topic lifecycle constraint
 
@@ -39,8 +41,8 @@ The OpenCode adapter owns session start/end. Do not call `mem_session_start` or 
 
 Wrap sensitive text in `<private>...</private>`. Never store credentials, tokens, IP addresses, personal data, or absolute machine paths.
 
-## Relationship to other skills
+## Relationship to other files
 
-- Do not duplicate general Engram policy from `AGENTS.md`.
+- `AGENTS.md` = principle only; this Skill = procedure only. Do not recreate a second Engram manual in `AGENTS.md` or in an agent.
 - For verification evidence standards, use `testing-validation`.
-- For Unity-specific technical reference, use the relevant `scenario-unity-*` skill.
+- For Unity-specific technical reference, use the relevant `scenario-unity-*` skill; its scripts are never executed.
