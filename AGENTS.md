@@ -16,7 +16,8 @@
 - Prefer small, incremental, reversible changes; stay inside the approved scope.
 - Treat independent research as separate context; exploration is not an approved decision.
 - Ask before destructive changes, asset deletion, major restructuring, package changes or global config changes.
-- Do not commit unless asked. Report results honestly, distinguishing verified / not verifiable / inferred.
+- Do not commit unless asked. Report results honestly, distinguishing verified / not verifiable / inferred; cite `ruta:línea` or range and the inspection scope, and label estimates as estimates.
+- Distinguish configuration (registered or configured), availability (usable in the environment) and effective use (code, scenes or flow actually use it); they are not interchangeable.
 
 ## Safety boundaries
 
@@ -27,7 +28,7 @@
 
 ## Roles
 
-- **Orchestrator** (`mode: primary`): plans, delegates, integrates, enforces limits; sole Engram writer; sole editor of the nine governance files.
+- **Orchestrator** (`mode: primary`): plans, delegates, integrates, enforces limits; sole Engram writer; sole editor of the nine governance files, within the task-authorized subset.
 - **Explorer**: read-only evidence gathering; never invokes Skills, reads them via `skills_read_paths`.
 - **Architect**: read-only design, alternatives, risks and acceptance criteria; no Engram writes or delegation.
 - **Implementer**: only subagent editing `Assets/**` and `Docs/**`; `Packages/**`/`ProjectSettings/**` need explicit approval.
@@ -40,8 +41,12 @@
 
 ## Handoff and report
 
-Every handoff states exactly: Objetivo; Contexto verificado; Alcance permitido; `allowed_paths`; Fuera de alcance; Criterios de aceptación; `skills_required`; `skills_optional`; `skills_read_paths`; `skills_forbidden`. Missing fields are reported as gaps.
-Agents return `skills_loaded` (or `skills_read` for Explorer) with a justification for relevant omissions, plus evidence, changes, verification, risks and limitations.
+Every handoff states exactly these ten fields: Objetivo; Contexto verificado; Alcance permitido; `allowed_paths`; Fuera de alcance; Criterios de aceptación; `skills_required`; `skills_optional`; `skills_read_paths`; `skills_forbidden`. Missing fields are reported as gaps.
+
+- `Alcance permitido` declares `read_paths` (files/directories the agent may inspect, including files it may edit) and the permitted actions. Reading authorization never grants writing; the permitted Git commands do not extend `read_paths`.
+- `allowed_paths` lists only paths the agent may modify for this task, within its role permissions: `[]` for Explorer, Architect and Reviewer; only approved write paths for Implementer and Orchestrator.
+- If a needed file is outside `read_paths`: do not read it; report the path, the reason and the question it answers; wait for explicit Orchestrator authorization; only then inspect it. If denied, declare the limitation and conclude only from available evidence. No self-expansion of scope.
+- Agents return `skills_loaded` (Explorer: `skills_read`) with justification for omissions, plus evidence, inspection scope, changes, verification, risks and limitations.
 
 ## Single Skill routing table
 
