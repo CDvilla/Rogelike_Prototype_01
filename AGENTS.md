@@ -151,11 +151,14 @@ Prefer one observation per coherent conclusion.
 
 ## Git and file safety
 
-- Do not commit unless asked.
-- Inspect status and diffs before Git operations that change files.
-- Do not run Git commands that trigger Git LFS filters unless `git-lfs` is
-  installed. It is currently missing in WSL.
-- Do not perform destructive Git operations without confirmation.
+- Treat the working tree as potentially containing user changes. Never discard,
+  overwrite, or revert existing changes without explicit authorization.
+- Inspect repository state before making changes.
+- Git LFS is installed in WSL. Use the project's LFS-safe Git command
+  conventions when inspecting repository state.
+- Do not perform destructive Git operations or mutate repository history
+  without explicit authorization.
+- Do not stage, commit, push, or modify branches unless explicitly authorized.
 
 ## Provisional status
 

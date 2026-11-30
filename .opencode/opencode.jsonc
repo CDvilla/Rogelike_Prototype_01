@@ -34,6 +34,12 @@
     // hay ninguna regla shell "allow" para ejecutarlos.
     { "action": "edit", "resource": ".agents/skills/**", "effect": "deny" },
     { "action": "edit", "resource": ".git/**", "effect": "deny" },
+    { "action": "edit", "resource": "AGENTS.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/orchestrator.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/explorer.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/architect.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/implementer.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/agents/reviewer.md", "effect": "allow" },
 
     // Engram: lectura para todos; escritura solo para el Orchestrator.
     { "action": "engram_*", "resource": "*", "effect": "deny" },

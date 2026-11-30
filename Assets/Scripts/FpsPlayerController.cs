@@ -11,6 +11,7 @@ public sealed class FpsPlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField, Min(0f)] private float moveSpeed = 5f;
     [SerializeField] private float gravity = -20f;
+    [SerializeField, Min(0f)] private float jumpHeight = 1.2f;
 
     [Header("Look")]
     [SerializeField, Min(0f)] private float mouseSensitivity = 0.12f;
@@ -20,6 +21,7 @@ public sealed class FpsPlayerController : MonoBehaviour
     private CharacterController characterController;
     private InputAction moveAction;
     private InputAction lookAction;
+    private InputAction jumpAction;
     private float yaw;
     private float pitch;
     private float verticalSpeed;
@@ -53,12 +55,14 @@ public sealed class FpsPlayerController : MonoBehaviour
             .With("Right", "<Keyboard>/d");
 
         lookAction = new InputAction("Look", InputActionType.Value, "<Mouse>/delta", expectedControlType: "Vector2");
+        jumpAction = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
     }
 
     private void OnEnable()
     {
         moveAction.Enable();
         lookAction.Enable();
+        jumpAction.Enable();
         SetCursorLocked(true);
     }
 
@@ -74,6 +78,11 @@ public sealed class FpsPlayerController : MonoBehaviour
             lookAction.Disable();
         }
 
+        if (jumpAction != null)
+        {
+            jumpAction.Disable();
+        }
+
         SetCursorLocked(false);
     }
 
@@ -81,6 +90,7 @@ public sealed class FpsPlayerController : MonoBehaviour
     {
         moveAction?.Dispose();
         lookAction?.Dispose();
+        jumpAction?.Dispose();
     }
 
     private void Update()
@@ -94,7 +104,8 @@ public sealed class FpsPlayerController : MonoBehaviour
         }
 
         Vector2 input = isPlaying ? moveAction.ReadValue<Vector2>() : Vector2.zero;
-        ApplyMotion(input);
+        bool jumpPressed = isPlaying && jumpAction.WasPressedThisFrame();
+        ApplyMotion(input, jumpPressed);
     }
 
     private void UpdateCursorState()
@@ -133,9 +144,9 @@ public sealed class FpsPlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// Extension point for jumping: a future Jump action can set verticalSpeed here.
+    /// Moves the character from planar input and applies gravity and ground jump.
     /// </summary>
-    private void ApplyMotion(Vector2 input)
+    private void ApplyMotion(Vector2 input, bool jumpPressed)
     {
         Vector3 direction = transform.right * input.x + transform.forward * input.y;
         if (direction.sqrMagnitude > 1f)
@@ -146,6 +157,11 @@ public sealed class FpsPlayerController : MonoBehaviour
         if (characterController.isGrounded && verticalSpeed < 0f)
         {
             verticalSpeed = -2f;
+        }
+
+        if (jumpPressed && characterController.isGrounded && verticalSpeed <= 0f)
+        {
+            verticalSpeed = Mathf.Sqrt(2f * jumpHeight * -gravity);
         }
 
         verticalSpeed += gravity * Time.deltaTime;
