@@ -1,167 +1,124 @@
 # AGENTS.md — Rogelike Prototype 01
 
-> **Provisional instructions.** This is the initial working configuration for the
-> project. It may evolve as the project grows. It does not define gameplay
-> architecture, systems, folder structure, or design decisions that have not been
-> explicitly approved.
+> **Provisional instructions.** Initial working configuration; it does not define
+> gameplay architecture, systems, folder structure or decisions not explicitly approved.
 
 ## Project
 
-- Unity 6000.6.7f1, 3D first-person roguelike prototype.
-- URP 17.6.0; Input System 1.20.1.
-- Engram project: `rogelike_prototype_01`.
-- Run OpenCode with this directory as the working directory so project-scoped
-  memories and this file apply.
-- The project is at an early stage. Do not assume a gameplay architecture or
-  folder structure that has not been agreed.
+- Unity `6000.6.7f1`, URP `17.6.0`, Input System `1.20.1`; 3D first-person roguelike prototype.
+- Engram project: `rogelike_prototype_01`. Run OpenCode from this directory so project-scoped memory applies.
+- Early stage: do not assume unapproved architecture or conventions.
+- Exact versions come from `ProjectSettings/ProjectVersion.txt` and `Packages/manifest.json`.
+
+## Project documentation
+
+- **Roadmap for agents:** `Technical_Roadmap_Action_Roguelike.md` (repository root). It records direction and dependencies: vision §1, EPICs 01–14 §3–16, methodology §17, execution order §18, agent workflow §19, open decisions §20. It is planning input, not implementation authorization.
+- **Roadmap for humans:** `Technical_Roadmap_Action_Roguelike.pdf` (repository root). Read-only snapshot for the user; agents do not read it.
+- **Current state:** `Docs/` holds implementation and state notes. Known: `Docs/FPS-Controller-Setup.md` (verified FPS controller state). Inspect `Docs/` before assuming a document exists.
+- **Architecture and feature specs:** there are no `Docs/Architecture/` or `Docs/Features/` documents today. Roadmap FEATURE entries are not specifications. Do not invent paths or create documents without an approved need.
+- **Procedures:** specialized workflows and verification rules live in the single Skills table in this file; do not duplicate them here.
+
+### Consult on demand
+
+- Consult the roadmap only when the task depends on scope, dependencies or design intent. Governance, review-only work and mechanical fixes do not require it.
+- Locate the heading with `grep` (`## N.` for a section, `### FEATURE NN.M` for a feature) and read only that range. Do not load the whole file by default.
+- If a task spans domains, read only the intersecting sections and expand only for a concrete dependency; state the dependency.
+- If the roadmap conflicts with verified project facts or approved decisions, the fact or decision wins: record the discrepancy and ask the user; do not overwrite governance or approved architecture.
+
+| Task domain | Roadmap |
+|---|---|
+| Foundation, scenes, testing, content pipeline | §3 (EPIC 01), §16 (EPIC 14) |
+| Player, input, movement, attributes, health, inventory | §4 (EPIC 02) |
+| Combat, weapons, abilities, pooling | §5 (EPIC 03) |
+| Animation, first person, cameras | §6 (EPIC 04) |
+| Enemies, AI, bosses, encounters | §7 (EPIC 05) |
+| Procedural rooms, connections, campaign, seed, map | §8 (EPIC 06) |
+| Run, progression, items, magic | §9–§11 (EPIC 07–09) |
+| UI, HUD, map, rewards | §12 (EPIC 10) |
+| Audio, VFX, environments, camera feedback | §13 (EPIC 11) |
+| Game flow, save, settings | §14 (EPIC 12) |
+| Vertical slice | §15 (EPIC 13) |
+| Methodology, order, open decisions | §17–§21 |
+
+For player/controller work, also read `Docs/FPS-Controller-Setup.md`; it describes the verified current state, not the target. For UI tasks, read §12 and open §7/§8 only if the UI consumes their data contracts.
 
 ## Working principles
 
-- Inspect the existing state before modifying anything.
-- Prefer small, incremental, reversible changes.
-- Stay within the scope of the task the user requested.
-- Ask before destructive or large-scale changes, asset deletion or major
-  restructuring, relevant package changes, and global configuration changes.
-- Do not commit unless asked.
-- Report results and errors honestly.
+- Inspect current state before modifying; preserve unrelated work.
+- Prefer small, incremental, reversible changes; stay inside the approved scope.
+- Treat independent research as separate context; exploration is not an approved decision.
+- Ask before destructive changes, asset deletion, major restructuring, package changes or global config changes.
+- Do not commit unless asked. Report results honestly, distinguishing verified / not verifiable / inferred; cite `ruta:línea` or range and the inspection scope, and label estimates as estimates.
+- Distinguish configuration (registered or configured), availability (usable in the environment) and effective use (code, scenes or flow actually use it); they are not interchangeable.
 
-## Unity changes
+## Safety boundaries
 
-Normal, incremental, reversible changes to scenes, assets, scripts, packages,
-and ProjectSettings are allowed when they are necessary for a requested task and
-stay within the authorized scope.
+- Approved edits are limited to the nine governance files: this file, the five `.opencode/agents/*.md`, and `.opencode/skills/{project-memory,unity-verification,unity-csharp}/SKILL.md`.
+- Never edit `.opencode/opencode.jsonc`, `.agents/**`, `.git/**`, `Packages/**`, `ProjectSettings/**`, `Assets/**` or `Docs/**` from governance tasks; Implementer owns `Assets/**` and `Docs/**` within an approved handoff.
+- A permission rule does not guarantee a runtime tool. If `edit` is unavailable, report the work as pending; never bypass it with shell, `execute` or other write paths.
+- Obtain explicit approval before package changes, destructive operations, commits or phase changes.
 
-Ask for confirmation before:
+## Roles
 
-- Destructive edits or irreversible operations.
-- Large-scale changes or major refactors.
-- Deleting or significantly restructuring assets.
-- Relevant package changes.
-- Global configuration changes.
+- **Orchestrator** (`mode: primary`): plans, delegates, integrates, enforces limits; sole Engram writer; sole editor of the nine governance files, within the task-authorized subset.
+- **Explorer**: read-only evidence gathering; never invokes Skills, reads them via `skills_read_paths`.
+- **Architect**: read-only design, alternatives, risks and acceptance criteria; no Engram writes or delegation.
+- **Implementer**: only subagent editing `Assets/**` and `Docs/**`; `Packages/**`/`ProjectSettings/**` need explicit approval.
+- **Reviewer**: independent read-only verification; no fixes, no Engram writes. Details: `.opencode/agents/*.md`.
 
-Always inspect the current state first. Preserve unrelated existing work and
-avoid overwriting changes that are not part of the task. Verify that C# compiles
-and report any errors or limitations.
+## Verification tier
 
-## Context separation
+- **Fase 1 vigente:** verificación estática. La definición completa del tier, la evidencia y los límites viven solo en `.opencode/skills/unity-verification/SKILL.md`.
+- No restatures aquí reglas de compilación, Batch Mode ni pruebas; los agentes remiten a esa Skill.
 
-- Do not assume that all conversations about this project are related.
-- Retrieve memories only when they are relevant to the current task.
-- Independent research — narrative, art references, market analysis, etc. —
-  keeps its own context and must not be mixed with implementation work.
-- Exploratory ideas are not official decisions. Do not turn them into
-  architecture, conventions, or committed plans without explicit approval.
+## Handoff and report
 
-## Documentation and technical sources
+Every handoff states exactly these ten fields: Objetivo; Contexto verificado; Alcance permitido; `allowed_paths`; Fuera de alcance; Criterios de aceptación; `skills_required`; `skills_optional`; `skills_read_paths`; `skills_forbidden`. Missing fields are reported as gaps.
 
-- `AGENTS.md` contains permanent working instructions and general project
-  references. Do not try to document everything here.
-- Technical and design documentation can be organized later in `Docs/` when
-  there is real content to document.
-- When available, use Context7 to consult current, version-specific technical
-  documentation.
-- Prioritize official Unity and dependency documentation.
-- Do not invent APIs or assume that examples from older versions are still
-  valid. Verify against the installed versions.
+- `Alcance permitido` declares `read_paths` (files/directories the agent may inspect, including files it may edit) and the permitted actions. Reading authorization never grants writing; the permitted Git commands do not extend `read_paths`.
+- `allowed_paths` lists only paths the agent may modify for this task, within its role permissions: `[]` for Explorer, Architect and Reviewer; only approved write paths for Implementer and Orchestrator.
+- If a needed file is outside `read_paths`: do not read it; report the path, the reason and the question it answers; wait for explicit Orchestrator authorization; only then inspect it. If denied, declare the limitation and conclude only from available evidence. No self-expansion of scope.
+- Agents return `skills_loaded` (Explorer: `skills_read`) with justification for omissions, plus evidence, inspection scope, changes, verification, risks and limitations.
 
-## Persistent memory (Engram)
+## Single Skill routing table
 
-Engram stores durable project knowledge. It is not a progress log, a todo list,
-or a substitute for source code, Git, or technical documentation.
+Legend: "Obligatoria" is a domain requirement. Explorer satisfies it with literal reads from `skills_read_paths`; it never invokes the `skill` tool. Subagents never load `project-memory`. Use the canonical IDs; a missing Skill is a gap to report, not a reason to invent one.
 
-### Before substantial work
+| Situación | Obligatoria | Complementaria | skills_read_paths | Prohibido / nota |
+|---|---|---|---|---|
+| Investigación | Ninguna | unity-editor-workflows | unity-editor-workflows/SKILL.md | Explorer no invoca Skills |
+| Diseño arquitectónico / C# | unity-csharp | scenario-unity-architecture, unity-verification, testing-validation | unity-csharp, scenario-unity-architecture | `project-memory` en subagentes |
+| Implementación C# | unity-csharp | unity-verification, testing-validation, scenario-unity-architecture | unity-csharp | No afirmar compilación en Fase 1 |
+| Gameplay (IA, física, pooling, audio) | scenario-unity-gameplay | unity-csharp, unity-verification | scenario-unity-gameplay, unity-csharp | No cargar por familias |
+| Input System | scenario-unity-architecture | unity-csharp | scenario-unity-architecture, unity-csharp | No asumir bindings sin leer `.inputactions` |
+| Movimiento / controladores | scenario-unity-gameplay | scenario-unity-architecture si hay input | scenario-unity-gameplay, scenario-unity-architecture | Cargar ambas por defecto cuando hay input |
+| Rendering / iluminación / URP | scenario-unity-rendering-lighting | unity-editor-workflows, unity-verification | scenario-unity-rendering-lighting, unity-editor-workflows | No copiar URP 17.3 como 17.6.0 |
+| Shaders | scenario-unity-shaders | scenario-unity-rendering-lighting | scenario-unity-shaders | No afirmar resultado sin evidencia |
+| VFX | scenario-unity-vfx | scenario-unity-shaders, scenario-unity-performance | scenario-unity-vfx | No dar VFX Graph por disponible sin verificar manifest, lock y configuración efectiva |
+| Animación / cámaras / Timeline | scenario-unity-animation | unity-verification | scenario-unity-animation | No dar Cinemachine ni Animation Rigging por disponibles sin verificar manifest, lock y configuración efectiva |
+| Rendimiento | scenario-unity-performance | unity-verification, testing-validation | scenario-unity-performance | No afirmar fps sin ejecución; sin Batch Mode |
+| Verificación y pruebas | unity-verification, testing-validation | unity-csharp si aplica | unity-verification, testing-validation | No marcar compilación/tests como `pass` en Fase 1 |
+| Depuración | unity-verification + Skill del dominio | testing-validation para regresión | según dominio | No mezclar investigación, corrección y revisión |
+| Integraciones futuras | unity-csharp, unity-editor-workflows, documentación oficial | unity-verification | propias | No crear `api-integration` ni Skills nuevas |
+| Persistencia Engram | project-memory — solo Orchestrator | Ninguna | no aplica | Prohibida escritura por subagentes |
 
-1. Call `mem_context` for recent project memory.
-2. Call `mem_search` with concrete keywords: system names, error text, file names.
-3. Call `mem_get_observation` when a result looks relevant.
-4. Verify remembered facts against the current code before relying on them.
+## Engram: principle
 
-### What to save
+Engram holds durable, verified project knowledge, not a progress log or substitute for code/Git/docs. Only the Orchestrator writes; subagents are read-only. Operational procedure, save format, topic lifecycle, privacy and session rules live only in `.opencode/skills/project-memory/SKILL.md`.
 
-Save only when at least one is true:
+## Git and files
 
-- An architecture or design decision with its rationale and alternatives.
-- A non-obvious bug root cause and its fix.
-- A Unity, URP, or Input System constraint likely to recur.
-- An established project convention or pattern.
-- A configuration choice that affects future work.
-- A stable user preference specific to this project.
-- An important discovery that would be costly to reconstruct.
+Never discard or revert user changes, stage, commit, push or alter history without authorization. Use only these literal read-only commands when Git inspection is needed:
 
-### What not to save
+- `git -c filter.lfs.process= -c filter.lfs.required=false status --short --branch`
+- `git -c filter.lfs.process= -c filter.lfs.required=false diff --stat --no-ext-diff --no-textconv`
+- `git -c filter.lfs.process= -c filter.lfs.required=false diff --no-ext-diff --no-textconv`
+- `git -c filter.lfs.process= -c filter.lfs.required=false diff --cached --stat --no-ext-diff --no-textconv`
+- `git -c filter.lfs.process= -c filter.lfs.required=false log --oneline -n 20`
+- `git -c filter.lfs.process= -c filter.lfs.required=false show --stat --oneline --no-ext-diff --no-textconv HEAD`
 
-- Routine progress, task restatements, or "done" messages.
-- Raw logs, stack traces, file dumps, or generated code.
-- Secrets, tokens, credentials, or personal data.
-- Speculation or unverified guesses.
-- Facts already clearly represented in the code or Git history.
-- Test memories in the live project database.
-- Information from unrelated projects or investigations.
+The filter prefix disables LFS filters; no claim is made about whether `git-lfs` is installed.
 
-### Save format
+## Sources and updates
 
-Use `mem_save` with:
-
-- `title`: verb + object, short and searchable.
-- `type`: `bugfix`, `decision`, `architecture`, `discovery`, `pattern`,
-  `config`, `preference`, or `policy`.
-- `scope`: `project` by default. Use `personal` or `global` only for
-  cross-project preferences.
-- `topic_key`: stable lowercase slug, for example
-  `architecture/player-movement`, `bug/input-action-leak`,
-  `config/urp-renderer`.
-- `content`:
-
-  **What**: one sentence describing the conclusion.
-
-  **Why**: the motivation, constraint, or failure that caused it.
-
-  **Where**: project-relative files, scenes, or assets affected.
-
-  **Learned**: gotchas, edge cases, and how it was verified.
-
-Keep each observation concise. Do not paste large code blocks or asset dumps.
-Prefer one observation per coherent conclusion.
-
-### Topic lifecycle
-
-- Search the topic before saving.
-- Same topic: use `mem_update` on the existing observation, preserve still-valid
-  facts, and record superseded information as history.
-- New topic: use a new, distinct `topic_key`.
-- Ambiguous identity: ask instead of duplicating or overwriting.
-- If `judgment_required` appears, use `mem_judge` or `mem_judge_many`. Ask the
-  user when confidence is low or the conflict involves architecture, policy, or
-  a decision.
-
-### Privacy
-
-- Wrap sensitive text in `<private>...</private>`.
-- Never store credentials, tokens, IP addresses, personal data, or absolute
-  machine paths.
-- Use project-relative paths in observations.
-
-### Sessions
-
-- The OpenCode adapter owns session start and end. Do not call
-  `mem_session_end`.
-- At an explicit handoff or closure, use `mem_session_summary` with Goal,
-  Instructions, Discoveries, Accomplished, Next Steps, and Relevant Files.
-- Do not create test observations in the live database.
-
-## Git and file safety
-
-- Treat the working tree as potentially containing user changes. Never discard,
-  overwrite, or revert existing changes without explicit authorization.
-- Inspect repository state before making changes.
-- Git LFS is installed in WSL. Use the project's LFS-safe Git command
-  conventions when inspecting repository state.
-- Do not perform destructive Git operations or mutate repository history
-  without explicit authorization.
-- Do not stage, commit, push, or modify branches unless explicitly authorized.
-
-## Provisional status
-
-These instructions are a first provisional version. They may evolve as the
-project grows. When something is unclear or not yet decided, ask instead of
-assuming.
+Use Context7 for current official docs, then confirm against the exact installed versions. Scenario Labs Skills (`6000.3.21f1`, URP `17.3`) are reference material only; their scripts are never executed. The verification tier is defined only in `unity-verification`; this index must not acquire a second Skills table.

@@ -28,6 +28,11 @@
     { "action": "glob", "resource": "*", "effect": "allow" },
     { "action": "grep", "resource": "*", "effect": "allow" },
 
+    // NUEVO: registrar la acción edit a nivel global para que el tool exista.
+    // El alcance efectivo NO cambia: las reglas por agente, que se evalúan
+    // después (última regla coincidente gana), siguen siendo las restrictivas.
+    { "action": "edit", "resource": "*", "effect": "allow" },
+
     // Las Skills de Scenario son de solo lectura y sus scripts no se ejecutan.
     // Nota: el action "shell" coincide con el comando, no con una ruta; los
     // scripts quedan bloqueados por la denegación global de shell y porque no
@@ -40,6 +45,9 @@
     { "action": "edit", "resource": ".opencode/agents/architect.md", "effect": "allow" },
     { "action": "edit", "resource": ".opencode/agents/implementer.md", "effect": "allow" },
     { "action": "edit", "resource": ".opencode/agents/reviewer.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/skills/project-memory/SKILL.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/skills/unity-verification/SKILL.md", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/skills/unity-csharp/SKILL.md", "effect": "allow" },
 
     // Engram: lectura para todos; escritura solo para el Orchestrator.
     { "action": "engram_*", "resource": "*", "effect": "deny" },
@@ -57,6 +65,17 @@
       "mode": "primary",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
+
+        // Excepciones explícitas para los nueve archivos aprobados.
+        { "action": "edit", "resource": "AGENTS.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/agents/orchestrator.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/agents/explorer.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/agents/architect.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/agents/implementer.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/agents/reviewer.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/skills/project-memory/SKILL.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/skills/unity-verification/SKILL.md", "effect": "allow" },
+        { "action": "edit", "resource": ".opencode/skills/unity-csharp/SKILL.md", "effect": "allow" },
 
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "git -c filter.lfs.process= -c filter.lfs.required=false status --short --branch", "effect": "allow" },
