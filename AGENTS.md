@@ -10,6 +10,38 @@
 - Early stage: do not assume unapproved architecture or conventions.
 - Exact versions come from `ProjectSettings/ProjectVersion.txt` and `Packages/manifest.json`.
 
+## Project documentation
+
+- **Roadmap for agents:** `Technical_Roadmap_Action_Roguelike.md` (repository root). It records direction and dependencies: vision §1, EPICs 01–14 §3–16, methodology §17, execution order §18, agent workflow §19, open decisions §20. It is planning input, not implementation authorization.
+- **Roadmap for humans:** `Technical_Roadmap_Action_Roguelike.pdf` (repository root). Read-only snapshot for the user; agents do not read it.
+- **Current state:** `Docs/` holds implementation and state notes. Known: `Docs/FPS-Controller-Setup.md` (verified FPS controller state). Inspect `Docs/` before assuming a document exists.
+- **Architecture and feature specs:** there are no `Docs/Architecture/` or `Docs/Features/` documents today. Roadmap FEATURE entries are not specifications. Do not invent paths or create documents without an approved need.
+- **Procedures:** specialized workflows and verification rules live in the single Skills table in this file; do not duplicate them here.
+
+### Consult on demand
+
+- Consult the roadmap only when the task depends on scope, dependencies or design intent. Governance, review-only work and mechanical fixes do not require it.
+- Locate the heading with `grep` (`## N.` for a section, `### FEATURE NN.M` for a feature) and read only that range. Do not load the whole file by default.
+- If a task spans domains, read only the intersecting sections and expand only for a concrete dependency; state the dependency.
+- If the roadmap conflicts with verified project facts or approved decisions, the fact or decision wins: record the discrepancy and ask the user; do not overwrite governance or approved architecture.
+
+| Task domain | Roadmap |
+|---|---|
+| Foundation, scenes, testing, content pipeline | §3 (EPIC 01), §16 (EPIC 14) |
+| Player, input, movement, attributes, health, inventory | §4 (EPIC 02) |
+| Combat, weapons, abilities, pooling | §5 (EPIC 03) |
+| Animation, first person, cameras | §6 (EPIC 04) |
+| Enemies, AI, bosses, encounters | §7 (EPIC 05) |
+| Procedural rooms, connections, campaign, seed, map | §8 (EPIC 06) |
+| Run, progression, items, magic | §9–§11 (EPIC 07–09) |
+| UI, HUD, map, rewards | §12 (EPIC 10) |
+| Audio, VFX, environments, camera feedback | §13 (EPIC 11) |
+| Game flow, save, settings | §14 (EPIC 12) |
+| Vertical slice | §15 (EPIC 13) |
+| Methodology, order, open decisions | §17–§21 |
+
+For player/controller work, also read `Docs/FPS-Controller-Setup.md`; it describes the verified current state, not the target. For UI tasks, read §12 and open §7/§8 only if the UI consumes their data contracts.
+
 ## Working principles
 
 - Inspect current state before modifying; preserve unrelated work.
