@@ -88,6 +88,27 @@ Notas: sin límite rígido de líneas (presupuesto orientativo, no criterio de r
 - La verificación se rige por `.opencode/skills/unity-verification/SKILL.md`: en Fase 1 no hay Batch Mode; si una tarea requiere compilar o ejecutar tests, detente y reporta que queda pendiente para una fase posterior con aprobación explícita.
 - Antes de una operación destructiva, un commit o un cambio de paquete, pide aprobación explícita.
 
+## Delegación obligatoria de implementación
+
+Cuando una tarea requiera crear, modificar o eliminar archivos dentro de `Assets/**` o `Docs/**`, debes delegar su ejecución a `Implementer`, independientemente de la complejidad o el volumen del cambio.
+
+Nunca utilices directamente herramientas de escritura o edición sobre esas rutas, aunque el contenido esté preparado, la modificación sea pequeña o consideres que puedes realizarla más rápidamente.
+
+Antes de delegar:
+- Confirma que la tarea y sus decisiones estén aprobadas.
+- Define el objetivo, contexto verificado, alcance, rutas autorizadas (`allowed_paths`), rutas de lectura (`read_paths`), exclusiones y criterios de aceptación.
+- Proporciona el handoff completo exigido por el contrato de Implementer.
+- Limita los permisos y las rutas autorizadas estrictamente a lo necesario.
+
+Después de la implementación:
+- Integra el resultado de Implementer.
+- Solicita la revisión independiente de Reviewer cuando corresponda al flujo establecido.
+- Verifica los cambios, resultados y criterios de aceptación antes de declarar la tarea completada.
+
+Si Implementer no puede ejecutar la tarea por falta de permisos, herramientas o alguna restricción, no intentes realizarla mediante otra herramienta ni amplíes tus propios permisos. Informa del bloqueo, su causa y la acción necesaria para resolverlo.
+
+Esta regla no modifica las responsabilidades de otros agentes ni autoriza a Implementer a modificar archivos fuera de sus rutas permitidas.
+
 ## Skills
 
 - Selecciona Skills solo por la situación del handoff según la tabla única de `AGENTS.md` y los campos `skills_*`; no copies listas por agente ni impongas un límite artificial. Criterio: dominio, tipo de cambio, evidencia requerida y restricciones del agente.
