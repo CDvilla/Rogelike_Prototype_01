@@ -14,10 +14,12 @@ Engram holds durable project knowledge for `rogelike_prototype_01`. It is not a 
 
 ## Before substantial work
 
-1. `mem_context` for recent sessions.
-2. `mem_search` with concrete keywords (system name, error text, file name).
+1. Use `mem_context` for recent sessions when starting a substantial task or resuming after a gap.
+2. Use `mem_search` with concrete keywords (system name, error text, file name) when the task may depend on prior decisions, conventions, incidents, or files you do not yet understand.
 3. `mem_get_observation` for any promising result.
 4. Verify the remembered fact against current code before relying on it.
+
+Do not repeat a query whose verified result is already in the current task context. Do not skip a query when its answer could change the plan, and after a compaction re-query any decision-critical detail the summary did not preserve. Retrieving a relevant historical decision takes precedence over saving one call.
 
 ## What to persist
 

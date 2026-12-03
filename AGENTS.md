@@ -51,7 +51,7 @@ For player/controller work, also read `Docs/FPS-Controller-Setup.md`; it describ
 - Ask before destructive changes, asset deletion, major restructuring, package changes or global config changes.
 - Do not commit unless asked. Report results honestly, distinguishing verified / not verifiable / inferred; cite `ruta:línea` or range and the inspection scope, and label estimates as estimates.
 - Distinguish configuration (registered or configured), availability (usable in the environment) and effective use (code, scenes or flow actually use it); they are not interchangeable.
-- Do not repeat an inspection already covered by another agent. If you verify something independently, declare the reason and scope; never present what you received as your own verification.
+- Do not repeat an inspection, search or documentation query already covered by another agent or by evidence verified earlier in the same task. Reuse valid evidence; re-check only if the state may have changed, the evidence was partial, or independent review is required. If you verify something independently, declare the reason and scope; never present what you received as your own verification.
 - Do not claim quantified improvements (tokens, cost, performance) without real measurements. Establishing a consumption/performance baseline is separate work, outside the acceptance criteria of a documentation-only change.
 
 ## Safety boundaries
