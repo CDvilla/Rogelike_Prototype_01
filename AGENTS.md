@@ -15,7 +15,7 @@
 - **Roadmap for agents:** `Technical_Roadmap_Action_Roguelike.md` (repository root). It records direction and dependencies: vision §1, EPICs 01–14 §3–16, methodology §17, execution order §18, agent workflow §19, open decisions §20. It is planning input, not implementation authorization.
 - **Roadmap for humans:** `Technical_Roadmap_Action_Roguelike.pdf` (repository root). Read-only snapshot for the user; agents do not read it.
 - **Current state:** `Docs/` holds implementation and state notes. Known: `Docs/FPS-Controller-Setup.md` (verified FPS controller state). Inspect `Docs/` before assuming a document exists.
-- **Architecture and feature specs:** there are no `Docs/Architecture/` or `Docs/Features/` documents today. Roadmap FEATURE entries are not specifications. Do not invent paths or create documents without an approved need.
+- **Architecture and feature specs:** `Docs/Architecture/` does not exist today. `Docs/Features/` holds approved feature specifications; currently `Docs/Features/EP01-F01.1-Project-Structure.md` (FEATURE 01.1, documentation completed; physical materialization pending). Roadmap FEATURE entries are not specifications. Do not invent paths or create documents without an approved need.
 - **Procedures:** specialized workflows and verification rules live in the single Skills table in this file; do not duplicate them here.
 
 ### Consult on demand
